@@ -25,6 +25,9 @@ public class CloseAccountCommand implements OperationCommand {
         this.accountService = accountService;
     }
 
+    /**
+     * Читает id счета, закрывает его и печатает, куда перенесен остаток.
+     */
     @Override
     public void execute() {
         int accountId = consoleInput.readInt("Enter account id to close:");
@@ -36,6 +39,9 @@ public class CloseAccountCommand implements OperationCommand {
         );
     }
 
+    /**
+     * @return {@link ConsoleOperationType#ACCOUNT_CLOSE}
+     */
     @Override
     public ConsoleOperationType getOperationType() {
         return ConsoleOperationType.ACCOUNT_CLOSE;

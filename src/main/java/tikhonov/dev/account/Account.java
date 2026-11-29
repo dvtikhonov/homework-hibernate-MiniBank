@@ -35,30 +35,51 @@ public class Account {
     public Account() {
     }
 
+    /**
+     * @return идентификатор счета или {@code null}, пока счет не сохранен
+     */
     public Long getId() {
         return id;
     }
 
+    /**
+     * @param id идентификатор счета
+     */
     public void setId(Long id) {
         this.id = id;
     }
 
+    /**
+     * @return владелец счета
+     */
     public User getUser() {
         return user;
     }
 
+    /**
+     * @param user владелец счета
+     */
     public void setUser(User user) {
         this.user = user;
     }
 
+    /**
+     * @return текущий баланс
+     */
     public int getMoneyAmount() {
         return moneyAmount;
     }
 
+    /**
+     * @param moneyAmount новый баланс
+     */
     public void setMoneyAmount(int moneyAmount) {
         this.moneyAmount = moneyAmount;
     }
 
+    /**
+     * @return краткое описание счета: id, владелец и баланс
+     */
     @Override
     public String toString() {
         Long userId = user == null ? null : user.getId();

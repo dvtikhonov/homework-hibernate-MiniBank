@@ -25,6 +25,9 @@ public class TransferCommand implements OperationCommand {
         this.accountService = accountService;
     }
 
+    /**
+     * Читает счета и сумму, выполняет перевод и печатает комиссию, если она была.
+     */
     @Override
     public void execute() {
         int sourceAccountId = consoleInput.readInt("Enter source account id:");
@@ -49,6 +52,9 @@ public class TransferCommand implements OperationCommand {
         );
     }
 
+    /**
+     * @return {@link ConsoleOperationType#ACCOUNT_TRANSFER}
+     */
     @Override
     public ConsoleOperationType getOperationType() {
         return ConsoleOperationType.ACCOUNT_TRANSFER;

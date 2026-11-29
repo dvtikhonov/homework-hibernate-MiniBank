@@ -24,6 +24,9 @@ public class DepositCommand implements OperationCommand {
         this.accountService = accountService;
     }
 
+    /**
+     * Читает id счета и сумму, пополняет счет и печатает новый баланс.
+     */
     @Override
     public void execute() {
         int accountId = consoleInput.readInt("Enter account id:");
@@ -32,6 +35,9 @@ public class DepositCommand implements OperationCommand {
         System.out.println("Deposited " + amount + " to account " + accountId + ". New balance: " + balance);
     }
 
+    /**
+     * @return {@link ConsoleOperationType#ACCOUNT_DEPOSIT}
+     */
     @Override
     public ConsoleOperationType getOperationType() {
         return ConsoleOperationType.ACCOUNT_DEPOSIT;

@@ -21,6 +21,7 @@ public class AccountService {
 
     /**
      * @param sessionFactory    фабрика сессий
+     * @param transactions      общая транзакция для вложенных вызовов
      * @param accountProperties начальный баланс и комиссия
      */
     public AccountService(
@@ -183,6 +184,12 @@ public class AccountService {
         });
     }
 
+    /**
+     * Загружает счет из текущей сессии или сообщает, что его нет.
+     *
+     * @param accountId идентификатор счета
+     * @return найденный счет
+     */
     private Account requireAccount(long accountId) {
         Account account = sessionFactory.getCurrentSession().find(Account.class, accountId);
         if (account == null) {
@@ -191,18 +198,35 @@ public class AccountService {
         return account;
     }
 
+    /**
+     * Проверяет, что идентификатор положительный.
+     *
+     * @param id   проверяемое значение
+     * @param name имя параметра в тексте ошибки
+     */
     private static void requirePositiveId(long id, String name) {
         if (id <= 0) {
             throw new IllegalArgumentException(name + " must be > 0");
         }
     }
 
+    /**
+     * Проверяет, что сумма операции положительная.
+     *
+     * @param amount сумма пополнения, снятия или перевода
+     */
     private static void requirePositiveAmount(int amount) {
         if (amount <= 0) {
             throw new IllegalArgumentException("amount must be > 0");
         }
     }
 
+    /**
+     * Вычитает комиссию из суммы перевода между разными пользователями.
+     *
+     * @param amount списываемая сумма
+     * @return сумма, которую получит получатель
+     */
     private int amountAfterCommission(int amount) {
         long commission = Math.round(amount * accountProperties.getTransferCommission());
         if (commission < 0 || commission > amount) {
@@ -211,6 +235,14 @@ public class AccountService {
         return amount - (int) commission;
     }
 
+    /**
+     * Складывает баланс и сумму. Переполнение {@code int} превращается в ошибку аргумента.
+     *
+     * @param balance   текущий баланс
+     * @param amount    прибавляемая сумма
+     * @param accountId счет для текста ошибки
+     * @return новый баланс
+     */
     private static int add(int balance, int amount, long accountId) {
         try {
             return Math.addExact(balance, amount);
@@ -219,6 +251,14 @@ public class AccountService {
         }
     }
 
+    /**
+     * Вычитает сумму из баланса. Переполнение {@code int} превращается в ошибку аргумента.
+     *
+     * @param balance   текущий баланс
+     * @param amount    списываемая сумма
+     * @param accountId счет для текста ошибки
+     * @return новый баланс
+     */
     private static int subtract(int balance, int amount, long accountId) {
         try {
             return Math.subtractExact(balance, amount);

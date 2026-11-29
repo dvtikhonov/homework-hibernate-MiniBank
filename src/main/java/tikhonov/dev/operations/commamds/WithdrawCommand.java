@@ -24,6 +24,9 @@ public class WithdrawCommand implements OperationCommand {
         this.accountService = accountService;
     }
 
+    /**
+     * Читает id счета и сумму, снимает деньги и печатает новый баланс.
+     */
     @Override
     public void execute() {
         int accountId = consoleInput.readInt("Enter account id:");
@@ -32,6 +35,9 @@ public class WithdrawCommand implements OperationCommand {
         System.out.println("Withdrawn " + amount + " from account " + accountId + ". New balance: " + balance);
     }
 
+    /**
+     * @return {@link ConsoleOperationType#ACCOUNT_WITHDRAW}
+     */
     @Override
     public ConsoleOperationType getOperationType() {
         return ConsoleOperationType.ACCOUNT_WITHDRAW;

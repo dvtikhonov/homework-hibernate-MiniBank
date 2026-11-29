@@ -21,6 +21,7 @@ public class UserService {
     /**
      * @param sessionFactory фабрика сессий
      * @param accountService открытие первого счета
+     * @param transactions   общая транзакция для вложенных вызовов
      */
     public UserService(
             SessionFactory sessionFactory,
@@ -92,6 +93,11 @@ public class UserService {
 
     }
 
+    /**
+     * Проверяет, что идентификатор пользователя положительный.
+     *
+     * @param id идентификатор пользователя
+     */
     private static void requirePositiveId(long id) {
         if (id <= 0) {
             throw new IllegalArgumentException("user id must be > 0");

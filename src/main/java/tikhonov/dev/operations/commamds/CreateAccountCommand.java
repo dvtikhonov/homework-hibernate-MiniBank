@@ -25,6 +25,9 @@ public class CreateAccountCommand implements OperationCommand {
         this.accountService = accountService;
     }
 
+    /**
+     * Читает id пользователя, открывает ему счет и печатает его.
+     */
     @Override
     public void execute() {
         int userId = consoleInput.readInt("Enter user id:");
@@ -32,6 +35,9 @@ public class CreateAccountCommand implements OperationCommand {
         System.out.println("Account created: " + account);
     }
 
+    /**
+     * @return {@link ConsoleOperationType#ACCOUNT_CREATE}
+     */
     @Override
     public ConsoleOperationType getOperationType() {
         return ConsoleOperationType.ACCOUNT_CREATE;

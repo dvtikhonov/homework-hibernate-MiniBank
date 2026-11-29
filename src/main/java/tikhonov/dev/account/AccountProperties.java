@@ -31,10 +31,16 @@ public class AccountProperties {
         this.transferCommission = transferCommission;
     }
 
+    /**
+     * @return начальный баланс нового счета
+     */
     public int getDefaultAmount() {
         return defaultAmount;
     }
 
+    /**
+     * @return доля комиссии за перевод между разными пользователями, от 0 до 1
+     */
     public double getTransferCommission() {
         return transferCommission;
     }

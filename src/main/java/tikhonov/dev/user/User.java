@@ -38,18 +38,30 @@ public class User {
     public User() {
     }
 
+    /**
+     * @return идентификатор пользователя или {@code null}, пока он не сохранен
+     */
     public Long getId() {
         return id;
     }
 
+    /**
+     * @param id идентификатор пользователя
+     */
     public void setId(Long id) {
         this.id = id;
     }
 
+    /**
+     * @return логин
+     */
     public String getLogin() {
         return login;
     }
 
+    /**
+     * @param login логин, уникальный с учётом регистра
+     */
     public void setLogin(String login) {
         this.login = login;
     }
@@ -63,10 +75,18 @@ public class User {
         return accountList;
     }
 
+    /**
+     * Заменяет список счетов. {@code null} превращается в пустой список.
+     *
+     * @param accountList счета пользователя
+     */
     public void setAccountList(List<Account> accountList) {
         this.accountList = accountList == null ? new ArrayList<>() : accountList;
     }
 
+    /**
+     * @return краткое описание пользователя и его счетов
+     */
     @Override
     public String toString() {
         return "User{id=" + id + ", login='" + login + "', accounts=" + accountList + "}";

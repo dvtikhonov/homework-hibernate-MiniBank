@@ -59,6 +59,12 @@ public class TransactionRunner {
         }
     }
 
+    /**
+     * Откатывает транзакцию. Ошибка отката добавляется к исходной и не подменяет её.
+     *
+     * @param transaction открытая транзакция
+     * @param original    ошибка, из-за которой нужен откат
+     */
     private static void rollback(Transaction transaction, RuntimeException original) {
         try {
             if (transaction.getStatus().canRollback()) {

@@ -21,6 +21,9 @@ public class ShowAllUsersCommand implements OperationCommand {
         this.userService = userService;
     }
 
+    /**
+     * Печатает каждого пользователя вместе со списком его счетов.
+     */
     @Override
     public void execute() {
         for (User user : userService.findAll()) {
@@ -28,6 +31,9 @@ public class ShowAllUsersCommand implements OperationCommand {
         }
     }
 
+    /**
+     * @return {@link ConsoleOperationType#SHOW_ALL_USERS}
+     */
     @Override
     public ConsoleOperationType getOperationType() {
         return ConsoleOperationType.SHOW_ALL_USERS;

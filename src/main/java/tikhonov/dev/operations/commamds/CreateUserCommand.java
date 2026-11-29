@@ -33,6 +33,9 @@ public class CreateUserCommand implements OperationCommand {
         this.accountService = accountService;
     }
 
+    /**
+     * Читает логин, создает пользователя со счетом и печатает его.
+     */
     @Override
     public void execute() {
         String login = consoleInput.readLine("Enter login:").trim();
@@ -41,6 +44,9 @@ public class CreateUserCommand implements OperationCommand {
         System.out.println("User created: " + user);
     }
 
+    /**
+     * @return {@link ConsoleOperationType#USER_CREATE}
+     */
     @Override
     public ConsoleOperationType getOperationType() {
         return ConsoleOperationType.USER_CREATE;
