@@ -8,6 +8,8 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+import static tikhonov.dev.validation.PositiveIds.requirePositiveId;
+
 
 /**
  * Операции со счетами через current session. Вложенный вызов присоединяется к уже открытой транзакции.
@@ -196,18 +198,6 @@ public class AccountService {
             throw new IllegalArgumentException("No such account: id=%d".formatted(accountId));
         }
         return account;
-    }
-
-    /**
-     * Проверяет, что идентификатор положительный.
-     *
-     * @param id   проверяемое значение
-     * @param name имя параметра в тексте ошибки
-     */
-    private static void requirePositiveId(long id, String name) {
-        if (id <= 0) {
-            throw new IllegalArgumentException(name + " must be > 0");
-        }
     }
 
     /**

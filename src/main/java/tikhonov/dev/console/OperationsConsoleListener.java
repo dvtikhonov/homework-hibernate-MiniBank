@@ -58,28 +58,24 @@ public class OperationsConsoleListener {
                 .map(Enum::name)
                 .collect(Collectors.joining(", ")));
         while (true) {
-            String line;
             try {
-                line = consoleInput.readLine("Enter command:");
-            } catch (EndOfInputException ex) {
-                break;
-            }
-            String command = line.trim();
-            if (command.isEmpty()) {
-                System.out.println("Error: command must not be empty");
-                continue;
-            }
-            ConsoleOperationType type;
-            try {
-                type = ConsoleOperationType.valueOf(command.toUpperCase(Locale.ROOT));
-            } catch (IllegalArgumentException ex) {
-                System.out.println("Error: unknown command: " + command);
-                continue;
-            }
-            if (type == ConsoleOperationType.EXIT) {
-                break;
-            }
-            try {
+                String command = consoleInput.readLine("Enter command:").trim();
+                if (command.isEmpty()) {
+                    System.out.println("Error: command must not be empty");
+                    continue;
+                }
+                String normalized = command.toUpperCase(Locale.ROOT);
+                ConsoleOperationType type = Stream.of(ConsoleOperationType.values())
+                        .filter(candidate -> candidate.name().equals(normalized))
+                        .findFirst()
+                        .orElse(null);
+                if (type == null) {
+                    System.out.println("Error: unknown command: " + command);
+                    continue;
+                }
+                if (type == ConsoleOperationType.EXIT) {
+                    break;
+                }
                 commandMap.get(type).execute();
             } catch (EndOfInputException ex) {
                 break;

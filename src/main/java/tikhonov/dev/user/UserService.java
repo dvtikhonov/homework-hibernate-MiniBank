@@ -8,6 +8,8 @@ import tikhonov.dev.config.TransactionRunner;
 
 import java.util.List;
 
+import static tikhonov.dev.validation.PositiveIds.requirePositiveId;
+
 /**
  * Пользователи в PostgreSQL. Создание пользователя и его первого счета идёт одной транзакцией.
  */
@@ -73,7 +75,7 @@ public class UserService {
      * @return пользователь, если он есть
      */
     public User findUserById(long id) {
-        requirePositiveId(id);
+        requirePositiveId(id, "user id");
         return transactions.execute(() -> {
             User user = sessionFactory.getCurrentSession().find(User.class, id);
             if (user == null) {
@@ -93,14 +95,4 @@ public class UserService {
 
     }
 
-    /**
-     * Проверяет, что идентификатор пользователя положительный.
-     *
-     * @param id идентификатор пользователя
-     */
-    private static void requirePositiveId(long id) {
-        if (id <= 0) {
-            throw new IllegalArgumentException("user id must be > 0");
-        }
-    }
 }

@@ -40,7 +40,6 @@ public class CreateUserCommand implements OperationCommand {
     public void execute() {
         String login = consoleInput.readLine("Enter login:").trim();
         User user = userService.createUser(login);
-        accountService.createAccount(user.getId());
         System.out.println("User created: " + user);
     }
 

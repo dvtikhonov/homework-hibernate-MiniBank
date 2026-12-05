@@ -16,11 +16,6 @@ public final class Main {
     private Main() {
     }
 
-    /**
-     * Вызывается из тестов до создания контекста. Сейчас дополнительных настроек нет.
-     */
-    public static void silenceForTests() {
-    }
 
     /**
      * Поднимает Spring-контекст и запускает консольный цикл.
